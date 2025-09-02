@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+body {
+  position: relative;
+  font-family: "Rubik", sans-serif;
+  min-height: 100vh;
+}
+
+.toggle-switch {
+  width: 50px;
+  height: 28px;
+  border-radius: 14px;
+  background-color: hsl(207, 90%, 61%);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* transform: translateX(22px) - анимацијата се применува само на .toggle-thumb (детето) кој е внатре во елемент (родител) што ги има класите .toggle-switch и .on.
+Ова е условна анимација која зависи од состојбата (on класа) на родителот, значи ако родителот ги има овие класи, топчето ќе иде на десно за 22px */
+.toggle-switch.on .toggle-thumb {
+  transform: translateX(22px);
+}

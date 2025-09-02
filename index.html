@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/src/style.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Music Quiz App</title>
+  </head>
+  <body class="bg-gray-200 px-5 lg:px-36 pt-10">
+    <header class="flex justify-between w-full h-[90px] lg:h-[120px]">
+      <div class="flex items-center gap-2 h-fit">
+        <p id="selected-category-icon" class="hidden">📃</p>
+        <p
+          id="selected-category-label"
+          class="text-[hsl(210,10%,23%)]"
+          class="hidden"
+        ></p>
+      </div>
+
+      <div class="flex items-center gap-[0.7rem] h-fit">
+        <i
+          class="w-6 h-6 text-[hsl(210,10%,43%)] text-2xl leading-6 toggle-icon icon fa-regular fa-sun"
+        ></i>
+
+        <!-- Toggle switch -->
+        <div class="toggle-switch">
+          <div
+            class="top-0.5 left-0.5 absolute bg-white rounded-full w-6 h-6 transition-transform duration-300 ease-in-out toggle-thumb"
+          ></div>
+        </div>
+
+        <i
+          class="w-6 h-6 text-[hsl(210,10%,43%)] text-2xl leading-6 toggle-icon icon fa-regular fa-moon"
+        ></i>
+      </div>
+    </header>
+
+    <main id="start-screen">
+      <div class="flex flex-col lg:w-1/2">
+        <h1
+          id="title"
+          class="lg:mb-8 text-[hsl(210,10%,23%)] text-4xl lg:text-6xl"
+        >
+          Кој е твојот<br />
+          <span class="font-bold text-4xl lg:text-6xl">музички IQ?</span>
+        </h1>
+        <p id="subtitle" class="mt-[15px] mb-9 text-[hsl(210,10%,43%)] text-xl">
+          Избери ја својата музичка мисија.
+        </p>
+      </div>
+
+      <ul class="space-y-[12px] pl-0 lg:w-1/2 list-none">
+        <li class="bg-white p-[12px] rounded-[11px] cursor-pointer">
+          <div class="flex items-center text-[hsl(210,10%,23%)]">
+            <i class="mr-[7px] fas fa-scroll"></i>
+            <h3 class="font-bold text-lg uppercase">Звучен времеплов</h3>
+          </div>
+          <p class="text-[hsl(210,10%,23%)] text-sm">
+            Од стари звуци до легендарни хитови
+          </p>
+        </li>
+        <li class="bg-white p-[12px] rounded-[11px] cursor-pointer">
+          <div class="flex items-center text-[hsl(210,10%,23%)]">
+            <i class="mr-[7px] fas fa-music"></i>
+            <h3 class="font-bold text-lg uppercase">Музички кодови</h3>
+          </div>
+          <p class="text-[hsl(210,10%,23%)] text-sm">
+            Музичкиот јазик на звукот и ритамот
+          </p>
+        </li>
+        <li class="bg-white p-[12px] rounded-[11px] cursor-pointer">
+          <div class="flex items-center text-[hsl(210,10%,23%)]">
+            <i class="mr-[7px] fas fa-guitar"></i>
+            <h3 class="font-bold text-lg uppercase">Оркестар во ранец</h3>
+          </div>
+          <p class="text-[hsl(210,10%,23%)] text-sm">
+            Звукот е нивна магија, ќе ги препознаеш ли?
+          </p>
+        </li>
+        <li class="bg-white p-[12px] rounded-[11px] cursor-pointer">
+          <div class="flex items-center text-[hsl(210,10%,23%)]">
+            <i class="mr-[7px] fas fa-computer"></i>
+            <h3 class="font-bold text-lg uppercase">
+              Музика и алатки од иднината
+            </h3>
+          </div>
+          <p class="text-[hsl(210,10%,23%)] text-sm">
+            AI и музика: креативна симбиоза
+          </p>
+        </li>
+      </ul>
+    </main>
+
+    <main id="main-quiz-container" class="hidden box-border py-0">
+      <div class="lg:flex lg:flex-col lg:w-1/2">
+        <p
+          id="question-counter"
+          class="mb-[30px] text-[hsl(210,10%,23%)] italic"
+        >
+          Прашање 1 од 10
+        </p>
+        <h2
+          class="mb-[57px] font-normal text-[1.4rem] text-[hsl(210,10%,23%)] leading-snug"
+        ></h2>
+      </div>
+
+      <!-- Answer options -->
+      <div class="lg:flex lg:flex-col lg:w-1/2">
+        <div class="space-y-3 mb-10">
+          <button
+            class="flex items-center bg-white p-3 border-2 hover:border-[hsl(207,90%,61%)] focus:border-[hsl(207,90%,61%)] active:border-[hsl(207,90%,61%)] border-transparent rounded-2xl w-full text-[hsl(210,10%,23%)] cursor-pointer answer-btn"
+          >
+            <span
+              class="bg-[hsl(210,10%,92%)] mr-3 p-3 rounded-[6px] font-bold text-[18px] text-[hsl(210,10%,40%)] leading-none transition-colors duration-200 ease-linear"
+              >А</span
+            >
+            <p></p>
+          </button>
+          <button
+            class="flex items-center bg-white p-3 border-2 hover:border-[hsl(207,90%,61%)] focus:border-[hsl(207,90%,61%)] active:border-[hsl(207,90%,61%)] border-transparent rounded-2xl w-full text-[hsl(210,10%,23%)] cursor-pointer answer-btn"
+          >
+            <span
+              class="bg-[hsl(210,10%,92%)] mr-3 p-3 rounded-[6px] font-bold text-[18px] text-[hsl(210,10%,40%)] leading-none transition-colors duration-200 ease-linear"
+              >Б</span
+            >
+            <p></p>
+          </button>
+          <button
+            class="flex items-center bg-white p-3 border-2 hover:border-[hsl(207,90%,61%)] focus:border-[hsl(207,90%,61%)] active:border-[hsl(207,90%,61%)] border-transparent rounded-2xl w-full text-[hsl(210,10%,23%)] cursor-pointer answer-btn"
+          >
+            <span
+              class="bg-[hsl(210,10%,92%)] mr-3 p-3 rounded-[6px] font-bold text-[18px] text-[hsl(210,10%,40%)] leading-none transition-colors duration-200 ease-linear"
+              >В</span
+            >
+            <p></p>
+          </button>
+          <button
+            class="flex items-center bg-white p-3 border-2 hover:border-[hsl(207,90%,61%)] focus:border-[hsl(207,90%,61%)] active:border-[hsl(207,90%,61%)] border-transparent rounded-2xl w-full text-[hsl(210,10%,23%)] cursor-pointer answer-btn"
+          >
+            <span
+              class="bg-[hsl(210,10%,92%)] mr-3 p-3 rounded-[6px] font-bold text-[18px] text-[hsl(210,10%,40%)] leading-none transition-colors duration-200 ease-linear"
+              >Г</span
+            >
+            <p></p>
+          </button>
+        </div>
+
+        <button
+          id="submit-answer-btn"
+          class="bg-[hsl(207,90%,61%)] hover:bg-[hsl(207,90%,70%)] mt-3 mb-10 lg:px-6 py-6 border-0 rounded-[11px] w-full lg:w-auto text-white uppercase transition-all duration-200 ease-linear cursor-pointer"
+        >
+          Потврди одговор
+        </button>
+      </div>
+    </main>
+
+      <p
+        id="copyright"
+        class="mt-20 w-full text-[hsl(210,10%,23%)] text-sm"
+      >
+        Created and coded by
+        <a
+          href="https://nenadprokopiev.com"
+          class="text-[hsl(207,90%,61%)]"
+          target="_blank"
+          >N3$hk0</a
+        >
+      </p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
